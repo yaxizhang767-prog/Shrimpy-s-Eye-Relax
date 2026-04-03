@@ -1,0 +1,16 @@
+{
+  "name": "Eye Reset · 眼部放松",
+  "short_name": "Eye Reset",
+  "description": "3分钟眼部放松训练",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef7f3",
+  "theme_color": "#3aaa7e",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "categories": ["health", "lifestyle"]
+}

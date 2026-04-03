@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Eye Reset" />
+  <meta name="theme-color" content="#eef7f3" />
+  <title>Eye Reset · 眼部放松</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen active">
+    <div class="home-inner">
+      <div class="logo-ring">
+        <div class="eye-icon">
+          <div class="eye-lid top"></div>
+          <div class="eye-pupil"></div>
+          <div class="eye-lid bottom"></div>
+        </div>
+      </div>
+      <h1 class="app-title">Eye Reset</h1>
+      <p class="app-subtitle">眼部放松训练</p>
+      <p class="app-duration">· 约 3 分钟 ·</p>
+      <button class="btn-primary" id="btn-start">开始训练</button>
+      <button class="btn-secondary" id="btn-reminder-settings">
+        <span>🔔</span>
+        <span>提醒设置</span>
+        <span class="reminder-badge" id="reminder-badge">40分钟</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TRAINING -->
+  <div id="screen-training" class="screen">
+    <div class="training-inner">
+
+      <div class="training-topbar">
+        <div class="phase-indicator">
+          <span class="phase-dot" id="dot-1"></span>
+          <span class="phase-dot" id="dot-2"></span>
+          <span class="phase-dot" id="dot-3"></span>
+          <span class="phase-dot" id="dot-4"></span>
+        </div>
+        <button class="btn-music-toggle" id="btn-music-toggle" title="背景音乐">🎵</button>
+      </div>
+
+      <div class="phase-label" id="phase-label">准备开始</div>
+
+      <div class="visual-hint" id="visual-hint"></div>
+
+      <div class="instruction-wrap">
+        <div class="instruction-text" id="instruction-text">准备好了吗</div>
+        <div class="instruction-sub" id="instruction-sub">跟着引导放松眼睛</div>
+      </div>
+
+      <div class="timer-ring-wrap">
+        <svg class="timer-ring" viewBox="0 0 120 120">
+          <circle class="ring-bg" cx="60" cy="60" r="52" />
+          <circle class="ring-progress" id="ring-progress" cx="60" cy="60" r="52" />
+        </svg>
+        <div class="timer-display" id="timer-display"></div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-label" id="progress-label">0%</div>
+      </div>
+
+      <div class="training-controls">
+        <button class="btn-pause" id="btn-pause">⏸ 暂停</button>
+        <button class="btn-abort" id="btn-abort">✕ 退出</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- END -->
+  <div id="screen-end" class="screen">
+    <div class="end-inner">
+      <div class="end-checkmark">
+        <svg viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="var(--green)" stroke-width="4"/>
+          <polyline points="24,42 36,54 58,30" fill="none" stroke="var(--green)" stroke-width="4"
+            stroke-linecap="round" stroke-linejoin="round" class="check-line"/>
+        </svg>
+      </div>
+      <h2 class="end-title">好棒！</h2>
+      <p class="end-msg">你已完成一次眼部放松训练</p>
+      <p class="end-sub">再忙也记得要休息一下噢 ✨</p>
+      <button class="btn-primary" id="btn-again">再来一次</button>
+      <button class="btn-secondary" id="btn-home">返回首页</button>
+    </div>
+  </div>
+
+  <!-- REMINDER SETTINGS -->
+  <div id="screen-reminder" class="screen">
+    <div class="reminder-inner">
+      <h2 class="reminder-title">提醒设置</h2>
+      <p class="reminder-desc">每隔多久提醒你做一次眼部放松？</p>
+      <div class="reminder-options">
+        <label class="reminder-option">
+          <input type="radio" name="interval" value="30" />
+          <span class="option-box">30 分钟</span>
+        </label>
+        <label class="reminder-option">
+          <input type="radio" name="interval" value="40" />
+          <span class="option-box">40 分钟</span>
+        </label>
+        <label class="reminder-option">
+          <input type="radio" name="interval" value="50" />
+          <span class="option-box">50 分钟</span>
+        </label>
+      </div>
+      <button class="btn-primary" id="btn-save-reminder">保存设置</button>
+      <button class="btn-secondary" id="btn-cancel-reminder">取消</button>
+    </div>
+  </div>
+
+  <!-- IN-APP REMINDER OVERLAY -->
+  <div id="overlay-reminder" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-icon">👁️</div>
+      <h3>休息一下眼睛</h3>
+      <p>已经工作一段时间了，做 3 分钟眼部放松吧</p>
+      <button class="btn-primary" id="btn-overlay-start">开始放松</button>
+      <button class="btn-secondary" id="btn-overlay-dismiss">稍后提醒</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
